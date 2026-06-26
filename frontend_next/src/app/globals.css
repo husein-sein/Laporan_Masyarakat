@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #2563eb; 
+  --primary-glow: rgba(37, 99, 235, 0.1);
+  --secondary: #64748b;
+  --bg-main: #ffffff;
+  --card-bg: #f8fafc;
+  --text-main: #0f172a;
+  --border-color: #e2e8f0;
+}
+
+.dark {
+  --primary: #3b82f6;
+  --primary-glow: rgba(59, 130, 246, 0.2);
+  --bg-main: #0f172a;
+  --card-bg: #1e293b;
+  --text-main: #f8fafc;
+  --border-color: #334155;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  @apply bg-[var(--bg-main)] text-[var(--text-main)] antialiased transition-colors duration-300;
+}
+
+/* Premium Components */
+.btn-primary {
+  @apply relative overflow-hidden bg-indigo-600 text-white font-extrabold py-3.5 px-8 rounded-2xl shadow-2xl shadow-indigo-200 hover:bg-indigo-700 hover:-translate-y-1 transition-all active:scale-95 flex items-center justify-center gap-2;
+}
+
+.btn-secondary {
+  @apply bg-white text-indigo-600 font-extrabold py-3.5 px-8 rounded-2xl border-2 border-indigo-50 shadow-xl shadow-indigo-100/50 hover:bg-indigo-50 hover:-translate-y-1 transition-all active:scale-95 flex items-center justify-center gap-2;
+}
+
+.input-modern {
+  @apply w-full px-5 py-4 bg-slate-50/50 border-2 border-slate-100 rounded-[1.25rem] outline-none focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 focus:bg-white transition-all font-medium placeholder:text-slate-400;
+}
+
+.glass-card {
+  @apply bg-white/70 dark:bg-[#1a1d23]/80 backdrop-blur-2xl border border-white dark:border-slate-800 shadow-2xl shadow-slate-200/50 dark:shadow-none rounded-[2.5rem];
+}
+
+.stat-card {
+  @apply bg-white dark:bg-[#1a1d23] p-8 rounded-[2.5rem] border border-slate-50 dark:border-slate-800 shadow-2xl shadow-slate-200/40 dark:shadow-none hover:shadow-indigo-200/40 dark:hover:border-indigo-500/50 hover:-translate-y-2 transition-all duration-500;
+}
+
+.btn-pink {
+  @apply bg-[var(--primary)] hover:bg-blue-700 text-white font-extrabold py-4 px-8 rounded-2xl shadow-lg shadow-blue-200 dark:shadow-none transition-all active:scale-95 flex items-center justify-center gap-2;
+}
+
+.input-dark {
+  @apply w-full px-5 py-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-[var(--primary)] focus:ring-4 focus:ring-blue-500/10 text-slate-900 dark:text-white transition-all font-medium placeholder:text-slate-400;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300/50 dark:bg-slate-700/50 rounded-full hover:bg-slate-400 dark:hover:bg-slate-600 transition-colors backdrop-blur-sm;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-slate-400/20 dark:bg-white/10 rounded-full hover:bg-blue-600/50 transition-all;
+}
+
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(2deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-600;
+}
+
+.shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
